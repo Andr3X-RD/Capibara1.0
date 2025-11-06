@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Discoteca - Capibara y Pastel</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#0b0f2d,#2b0b3a);display:flex;align-items:center;justify-content:center}
+    .club{width:1000px;max-width:96vw;height:700px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+    .light{position:absolute;left:50%;top:-20%;width:1400px;height:400px;transform:translateX(-50%) rotate(10deg);background:conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,0.06), transparent 20%);mix-blend-mode:screen;animation:spinLight 8s linear infinite;opacity:0.6}
+    @keyframes spinLight{0%{transform:translateX(-50%) rotate(0deg)}100%{transform:translateX(-50%) rotate(360deg)}}
+
+    .strobe{position:absolute;inset:0;pointer-events:none}
+    .strobe::before{content:"";position:absolute;left:10%;top:20%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff7 0%,transparent 60%);filter:blur(40px);mix-blend-mode:screen;animation:flash 2s infinite}
+    .strobe::after{content:"";position:absolute;right:8%;bottom:12%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ff2d95bb 0%,transparent 60%);filter:blur(40px);mix-blend-mode:screen;animation:flash 2.6s infinite}
+    @keyframes flash{0%{opacity:0.2}50%{opacity:1}100%{opacity:0.2}}
+
+    .floor{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,#0b0f2d,#000);display:flex;align-items:end;justify-content:center}
+    .dance-area{position:relative;top:40px;width:800px;height:420px;display:flex;align-items:center;justify-content:center;gap:40px}
+
+    .img-box{width:340px;height:340px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:2px dashed rgba(255,255,255,0.06)}
+    .img-box img{max-width:100%;max-height:100%;display:block;pointer-events:none;transform-origin:center bottom;animation:capidance 1s ease-in-out infinite}
+    .placeholder{color:rgba(255,255,255,0.6);text-align:center;padding:12px;position:absolute}
+
+    @keyframes capidance{0%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-14px) rotate(-6deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(-14px) rotate(6deg)}100%{transform:translateY(0) rotate(0deg)}}
+
+    .balloon{position:absolute;width:48px;height:64px;border-radius:60% 60% 55% 55% / 65% 65% 35% 35%;box-shadow:0 6px 18px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center}
+    .string{position:absolute;bottom:-24px;width:2px;height:40px;background:linear-gradient(180deg,#333,#111);left:50%;transform:translateX(-50%)}
+
+    .credit{position:absolute;left:16px;top:18px;color:rgba(255,255,255,0.75);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="club" id="club">
+    <div class="light" aria-hidden></div>
+    <div class="strobe" aria-hidden></div>
+
+    <div class="credit">© Powered By DeltaByte</strong> y <strong>© Powered By Banxter Dev</strong></div>
+
+    <div class="dance-area">
+      <div class="img-box" id="capyBox">
+        <img id="capibara" src="spinning-capybara.gif" alt="Tu capibara" onerror="showPlaceholder('capyPlaceholder','capibara')">
+        
+      </div>
+
+      <div class="img-box" id="cakeBox">
+        <img id="pastel" src="pastel-removebg-preview.png" alt="Tu pastel" onerror="showPlaceholder('cakePlaceholder','pastel')">
+        
+      </div>
+    </div>
+
+    <div class="floor" aria-hidden></div>
+  </div>
+
+  <script>
+    function showPlaceholder(placeholderId,imgId){
+      document.getElementById(placeholderId).style.display='block';
+      document.getElementById(imgId).style.display='none';
+    }
+
+    const club = document.getElementById('club');
+
+    function makeBalloon(){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const size = 36 + Math.random()*40; b.style.width = size+'px'; b.style.height = Math.round(size*1.3)+'px';
+      const left = Math.random()*80 + 10; b.style.left = left + '%';
+      const colors = ['linear-gradient(180deg,#ff7aa2,#ff2d95)','linear-gradient(180deg,#7ef7ff,#17f5ff)','linear-gradient(180deg,#ffd36b,#ff9f3b)','linear-gradient(180deg,#c7ff8a,#6aff4f)'];
+      b.style.background = colors[Math.floor(Math.random()*colors.length)];
+      b.style.bottom = '-80px';
+      const s = document.createElement('div'); s.className='string'; b.appendChild(s);
+      club.appendChild(b);
+
+      const duration = 7000 + Math.random()*7000;
+      const drift = (Math.random()*200-100);
+      b.animate([
+        {transform:`translateY(0) translateX(0) rotate(0deg)`, opacity:1},
+        {transform:`translateY(-900px) translateX(${drift}px) rotate(${Math.random()*360}deg)`, opacity:0.02}
+      ],{duration:duration, easing:'linear'}).onfinish = ()=> b.remove();
+    }
+    setInterval(makeBalloon,900);
+  </script>
+</body>
+</html>
